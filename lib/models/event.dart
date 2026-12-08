@@ -85,19 +85,28 @@ class ExpoEvent {
   ];
 
   String get imageAsset {
-    const artwork = {
-      'evt_001': 'https://origine.cite-sciences.fr/fileadmin/_processed_/5/2/csm_2_Zero-One_AI_Ph-Levy-EPPDCSI_1c364fc8f8.jpg',
-      'evt_002': 'https://imgsrv2.voi.id/moxyLz9bqeQ7PovGBiwa_WKtXvddhV8HbMBO8dQ1eKg/auto/1280/853/sm/1/bG9jYWw6Ly8vcHVibGlzaGVycy81MjIwMDcvMjAyNTEwMDgyMTM2LW1haW4uY3JvcHBlZF8xNzU5OTM0MjMyLmpwZWc.jpg',
-      'evt_003': 'https://www.fm-middleeast.com/cloud/2021/08/02/WETEX-Solar-panel-1-scaled.jpeg',
-      'evt_004': 'https://kureansiklopedi.com/_next/image?q=75&url=https%3A%2F%2Fcdn.t3pedia.org%2Fmedia%2Fuploads%2F2026%2F03%2F08%2FyGK7BcSh0knps3aK7YL6fgQfmHTDTbOa.png&w=1280',
-      'evt_005': 'https://innoaward.taiwan-healthcare.org/data/tmp/20250206/202502069akfto.jpg',
-      'evt_006': 'https://proxichantier.fr/storage/2025/10/entree-batiment-rampe-fauteuil-roulant.png',
-      'evt_007': 'https://portalcdn.spa.gov.sa/backend/original/202511/T7h841FSv5AfMBgP48tdviwna3TBIrLW1k1jNhZH.jpg',
-      'evt_008': 'https://www.artofliving.org/sites/www.artofliving.org/files/styles/original_image/public/wysiwyg_imageupload/Worldculturefestival2016.jpg?itok=kk4xiYOW',
-      'evt_009': 'https://static.wixstatic.com/media/b8e1fa_8223183dc6fd4033b793991573e18208~mv2.jpg/v1/fill/w_838%2Ch_559%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/b8e1fa_8223183dc6fd4033b793991573e18208~mv2.jpg',
-      'evt_010': 'https://www.jacobs.com/sites/default/files/styles/horizontal_card/public/2025-07/iStock-1293325404_edited%202.jpg?h=2e111cc1&itok=BTNrE_Fm',
+    // Official Expo 2030 Riyadh media-centre gallery photos (Sitecore originals).
+    const gallery = [
+      'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/0c8eb7e97845466db08cbd5cc167275f?v=58209e9d',
+      'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/86f0ad7c5ee549b7bbe78a50dc4745cb?v=4570f1f6',
+      'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/6d0f6877934a49779e85e8432588c702?v=a7d077cc',
+      'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/7e8a41468d5040d9a389bd7e2840fa52?v=f69cec8b',
+      'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/a69429c6b976432cb89f249adbf8e04?v=59bd1ef2',
+    ];
+    const eventOrder = {
+      'evt_001': 0,
+      'evt_002': 1,
+      'evt_003': 2,
+      'evt_004': 3,
+      'evt_005': 4,
+      'evt_006': 0,
+      'evt_007': 1,
+      'evt_008': 2,
+      'evt_009': 3,
+      'evt_010': 4,
     };
-    return artwork[id] ?? '';
+    final index = eventOrder[id];
+    return index == null ? gallery.first : gallery[index];
   }
 
   String get timeRange => endTime.isEmpty ? startTime : '$startTime - $endTime';
