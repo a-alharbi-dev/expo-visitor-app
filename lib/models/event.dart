@@ -86,16 +86,16 @@ class ExpoEvent {
 
   String get imageAsset {
     const artwork = {
-      'evt_001': 'assets/images/events/ai-for-everyday-life.svg',
-      'evt_002': 'assets/images/events/robotics-interactive-show.svg',
-      'evt_003': 'assets/images/events/future-clean-energy.svg',
-      'evt_004': 'assets/images/events/water-tomorrows-cities.svg',
-      'evt_005': 'assets/images/events/healthier-communities.svg',
-      'evt_006': 'assets/images/events/inclusive-design-workshop.svg',
-      'evt_007': 'assets/images/events/saudi-heritage-crafts.svg',
-      'evt_008': 'assets/images/events/world-cultures-performance.svg',
-      'evt_009': 'assets/images/events/building-future-together.svg',
-      'evt_010': 'assets/images/events/smart-cities-innovation.svg',
+      'evt_001': 'assets/images/expo-humanoid-robots.jpg',
+      'evt_002': 'assets/images/expo-humanoid-robots.jpg',
+      'evt_003': 'assets/images/expo-solar-canopy.jpg',
+      'evt_004': 'assets/images/expo-solar-canopy.jpg',
+      'evt_005': 'assets/images/expo-solar-canopy.jpg',
+      'evt_006': 'assets/images/expo-solar-canopy.jpg',
+      'evt_007': 'assets/images/expo-solar-canopy.jpg',
+      'evt_008': 'assets/images/expo-solar-canopy.jpg',
+      'evt_009': 'assets/images/expo-solar-canopy.jpg',
+      'evt_010': 'assets/images/expo-solar-canopy.jpg',
     };
     return artwork[id] ?? '';
   }
