@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../models/event.dart';
 import '../services/firestore_service.dart';
 import '../theme.dart';
@@ -68,16 +67,16 @@ class HomeScreen extends StatelessWidget {
                 child: Stack(
                   children: [
                     Positioned(
-                      right: -10,
-                      top: -25,
-                      child: Opacity(
-                        opacity: .12,
-                        child: SvgPicture.asset(
-                          'assets/images/expo-mark-green.svg',
-                          width: 130,
-                          height: 130,
-                        ),
-                      ),
+                      right: 12,
+                      top: 8,
+                      child: Icon(Icons.spa_outlined,
+                          size: 58, color: AppColors.green.withValues(alpha: .10)),
+                    ),
+                    Positioned(
+                      right: 52,
+                      bottom: -18,
+                      child: Icon(Icons.eco_outlined,
+                          size: 62, color: AppColors.green.withValues(alpha: .08)),
                     ),
                     const Align(
                         alignment: Alignment.centerLeft, child: ExpoLogo()),
@@ -100,6 +99,8 @@ class HomeScreen extends StatelessWidget {
                       )
                     else if (heroEvent != null)
                       _hero(context, heroEvent),
+                    const SizedBox(height: 22),
+                    _expoGallery(),
                     const SizedBox(height: 22),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -147,6 +148,52 @@ class HomeScreen extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+
+  Widget _expoGallery() {
+    const photos = [
+      ('Expo at sunset', 'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/0c8eb7e97845466db08cbd5cc167275f?v=58209e9d'),
+      ('A vision taking shape', 'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/86f0ad7c5ee549b7bbe78a50dc4745cb?v=4570f1f6'),
+      ('The Expo masterplan', 'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/6d0f6877934a49779e85e8432588c702?v=a7d077cc'),
+      ('A place to explore', 'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/7e8a41468d5040d9a389bd7e2840fa52?v=f69cec8b'),
+      ('Welcome to Riyadh', 'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/a69429c6b976432cb89f249adbf8e04?v=59bd1ef2'),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Explore Expo 2030',
+            style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: AppColors.ink)),
+        const SizedBox(height: 11),
+        SizedBox(
+          height: 142,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: photos.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 11),
+            itemBuilder: (context, index) => SizedBox(
+              width: 224,
+              child: EventArt(
+                radius: 15,
+                imageAsset: photos[index].$2,
+                child: Container(
+                  alignment: Alignment.bottomLeft,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Colors.transparent, Colors.black.withValues(alpha: .68)],
+                    ),
+                  ),
+                  child: Text(photos[index].$1,
+                      style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w700)),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
