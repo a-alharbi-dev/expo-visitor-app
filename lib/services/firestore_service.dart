@@ -1,13 +1,46 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/services.dart';
 import '../models/event.dart';
 
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
+  /// Loads the Sprint 1 event list from the bundled JSON dataset.
+  /// The existing method name is retained so screens need minimal changes.
   Stream<List<ExpoEvent>> getEvents() {
-    return _db.collection('events').orderBy('date').snapshots().map(
-          (snap) => snap.docs.map((d) => ExpoEvent.fromDoc(d)).toList(),
-        );
+    return Stream.fromFuture(loadEvents());
+  }
+
+  Future<List<ExpoEvent>> loadEvents() async {
+    final jsonText = await rootBundle.loadString(
+      'assets/data/expo_2030_riyadh_sprint1_dataset.json',
+    );
+    final decoded = jsonDecode(jsonText) as Map<String, dynamic>;
+    final rawCategories = decoded['interestCategories'] as List<dynamic>? ?? [];
+    final categoryNames = <String, String>{
+      for (final item in rawCategories)
+        (item as Map<String, dynamic>)['id'].toString():
+            item['name'].toString(),
+    };
+    final rawEvents = decoded['events'] as List<dynamic>? ?? [];
+
+    final events = rawEvents.map((item) {
+      final eventMap = Map<String, dynamic>.from(item as Map);
+      eventMap['categoryName'] =
+          categoryNames[eventMap['categoryId'].toString()] ??
+              eventMap['categoryId'];
+      return ExpoEvent.fromMap(eventMap);
+    }).toList();
+
+    events.sort((a, b) {
+      final dateComparison = a.date.compareTo(b.date);
+      return dateComparison != 0
+          ? dateComparison
+          : a.startTime.compareTo(b.startTime);
+    });
+    return events;
   }
 
   Future<void> saveInterests(String uid, List<String> interests) {
@@ -22,74 +55,5 @@ class FirestoreService {
     final data = doc.data();
     if (data == null) return [];
     return List<String>.from(data['interests'] ?? []);
-  }
-
-  /// Adds the synthetic demo events (dates are relative to today).
-  Future<void> seedEvents() async {
-    final now = DateTime.now();
-    DateTime d(int plus) => DateTime(now.year, now.month, now.day + plus);
-    final items = <Map<String, dynamic>>[
-      {
-        'name': 'Light of Tomorrow',
-        'description':
-            'A spectacular journey through light, sound, and the ideas shaping our shared future.',
-        'category': 'Culture',
-        'type': 'Immersive Show',
-        'location': 'Al Wasl Theatre',
-        'date': d(0),
-        'startTime': '7:30 PM',
-        'durationMinutes': 45,
-      },
-      {
-        'name': 'Designing New Worlds',
-        'description':
-            'Architects and engineers discuss how future cities will be designed.',
-        'category': 'Ideas',
-        'type': 'Ideas & Innovation',
-        'location': 'Foresight Forum',
-        'date': d(2),
-        'startTime': '4:00 PM',
-        'durationMinutes': 60,
-      },
-      {
-        'name': 'Sounds of the Desert',
-        'description':
-            'Live performances blending traditional instruments with modern music.',
-        'category': 'Music',
-        'type': 'Music',
-        'location': 'Garden Stage',
-        'date': d(4),
-        'startTime': '8:00 PM',
-        'durationMinutes': 90,
-      },
-      {
-        'name': 'Heritage Crafts Walk',
-        'description':
-            'A guided walk through live demonstrations of Saudi traditional crafts.',
-        'category': 'Culture',
-        'type': 'Heritage',
-        'location': 'Heritage Village',
-        'date': d(5),
-        'startTime': '10:00 AM',
-        'durationMinutes': 50,
-      },
-      {
-        'name': 'Green Futures Talk',
-        'description':
-            'How sustainability goals are shaping the next decade of innovation.',
-        'category': 'Ideas',
-        'type': 'Talk',
-        'location': 'Sustainability Pavilion',
-        'date': d(6),
-        'startTime': '5:30 PM',
-        'durationMinutes': 40,
-      },
-    ];
-    final batch = _db.batch();
-    for (final e in items) {
-      final ref = _db.collection('events').doc();
-      batch.set(ref, {...e, 'date': Timestamp.fromDate(e['date'] as DateTime)});
-    }
-    await batch.commit();
   }
 }
