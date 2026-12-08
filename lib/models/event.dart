@@ -55,7 +55,7 @@ class ExpoEvent {
       description: (data['description'] ?? '').toString(),
       categoryId: (data['categoryId'] ?? '').toString(),
       category: (data['categoryName'] ?? data['category'] ?? data['categoryId'] ?? '').toString(),
-      type: tags.isEmpty ? (data['categoryId'] ?? '').toString() : tags.first,
+      type: (data['categoryName'] ?? data['categoryId'] ?? '').toString(),
       location: (data['venueName'] ?? data['location'] ?? '').toString(),
       zone: (data['zone'] ?? '').toString(),
       date: parsedDate,
