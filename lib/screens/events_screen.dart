@@ -16,7 +16,7 @@ class EventsScreen extends StatefulWidget {
 }
 
 class _EventsScreenState extends State<EventsScreen> {
-  static const _filters = ['All', 'Today', 'Culture', 'Ideas', 'Music'];
+  static const _baseFilters = ['All', 'Today'];
   final _fs = FirestoreService();
   final _search = TextEditingController();
   String _filter = 'All';
@@ -38,7 +38,10 @@ class _EventsScreenState extends State<EventsScreen> {
       final q = _query.trim().toLowerCase();
       final okQuery = q.isEmpty ||
           e.name.toLowerCase().contains(q) ||
-          e.location.toLowerCase().contains(q);
+          e.description.toLowerCase().contains(q) ||
+          e.category.toLowerCase().contains(q) ||
+          e.location.toLowerCase().contains(q) ||
+          e.tags.any((tag) => tag.toLowerCase().contains(q));
       return okFilter && okQuery;
     }).toList();
   }
@@ -57,6 +60,8 @@ class _EventsScreenState extends State<EventsScreen> {
             return const Center(child: CircularProgressIndicator());
           }
           final all = snap.data ?? [];
+          final categories = all.map((e) => e.category).toSet().toList()..sort();
+          final filters = [..._baseFilters, ...categories];
           final events = _applyFilter(all);
           return ListView(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
@@ -124,7 +129,7 @@ class _EventsScreenState extends State<EventsScreen> {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    for (final f in _filters)
+                    for (final f in filters)
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: ChoiceChip(
@@ -150,7 +155,15 @@ class _EventsScreenState extends State<EventsScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              if (all.isEmpty) _emptyState(context) else ...[
+              if (all.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 32),
+                  child: Center(
+                    child: Text('No events are available in the dataset.',
+                        style: TextStyle(color: AppColors.muted)),
+                  ),
+                )
+              else ...[
                 if (events.isNotEmpty) _editorsPick(context, events.first),
                 const SizedBox(height: 22),
                 const Text('UPCOMING',
@@ -181,24 +194,6 @@ class _EventsScreenState extends State<EventsScreen> {
       ),
     );
   }
-
-  Widget _emptyState(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 40),
-        child: Column(
-          children: [
-            const Text('No events in the database yet',
-                style: TextStyle(color: AppColors.muted)),
-            const SizedBox(height: 14),
-            PrimaryButton(
-              label: 'Load demo events',
-              onPressed: () async {
-                await _fs.seedEvents();
-                if (context.mounted) showMessage(context, 'Demo events added');
-              },
-            ),
-          ],
-        ),
-      );
 
   void _open(BuildContext context, ExpoEvent e) => Navigator.push(context,
       MaterialPageRoute(builder: (_) => EventDetailsScreen(event: e)));

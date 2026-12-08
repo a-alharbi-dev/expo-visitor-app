@@ -55,6 +55,8 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  assets:
+    - assets/data/expo_2030_riyadh_sprint1_dataset.json
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

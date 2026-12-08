@@ -17,6 +17,14 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   bool _notifications = true;
 
+  static const Map<String, String> _interestNames = {
+    'technology': 'Technology',
+    'planet': 'Planet',
+    'humanity': 'Humanity',
+    'culture': 'Culture',
+    'collaboration': 'Collaboration',
+  };
+
   @override
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
@@ -78,7 +86,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       'My Interests',
                       (s.data == null || s.data!.isEmpty)
                           ? 'None selected'
-                          : s.data!.join(', '),
+                          : s.data!.map((id) => _interestNames[id] ?? id).join(', '),
                       const Icon(Icons.chevron_right),
                     ),
                   ),
