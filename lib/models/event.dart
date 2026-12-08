@@ -84,6 +84,8 @@ class ExpoEvent {
     'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'
   ];
 
+  String get timeRange => endTime.isEmpty ? startTime : '$startTime - $endTime';
+
   String get day => date.day.toString();
   String get monthShort => _months[date.month - 1];
   String get monthTitle =>
