@@ -85,6 +85,8 @@ class ExpoEvent {
   ];
 
   String get imageAsset {
+    // Prefer each event's own image URL from Firestore to avoid reusing artwork.
+    if (imageUrl.trim().isNotEmpty) return imageUrl;
     // Official Expo 2030 Riyadh media-centre gallery photos (Sitecore originals).
     const gallery = [
       'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/0c8eb7e97845466db08cbd5cc167275f?v=58209e9d',
