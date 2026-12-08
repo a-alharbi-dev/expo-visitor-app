@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'login_screen.dart';
 import 'register_screen.dart';
 
@@ -12,8 +11,11 @@ class WelcomeScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset('assets/images/welcome-expo-night.jpg',
-              fit: BoxFit.cover),
+          Image.network(
+            'https://www.expo2030riyadh.sa/_next/image?q=75&url=https%3A%2F%2Frex-p-001.sitecorecontenthub.cloud%2Fapi%2Fpublic%2Fcontent%2Fa69429c6b976432cb89f249adbf8e04%3Fv%3D59bd1ef2&w=3840',
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Container(color: const Color(0xFF064E3B)),
+          ),
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -35,18 +37,18 @@ class WelcomeScreen extends StatelessWidget {
               child: Column(
                 children: [
                   const SizedBox(height: 28),
-                  SvgPicture.asset('assets/images/expo-mark-green.svg',
-                      width: 104, height: 104),
+                  Image.network(
+                    'https://ised-isde.canada.ca/cipo/trademark-search/media/2445035.png',
+                    width: 190,
+                    height: 90,
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, __, ___) => const Text(
+                      'EXPO 2030 RIYADH',
+                      style: TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.w900),
+                    ),
+                  ),
                   const SizedBox(height: 8),
-                  const Text('EXPO 2030\nRIYADH',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 23,
-                        height: 1.02,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: .4,
-                      )),
+                  const SizedBox.shrink(),
                   const Spacer(),
                   const Text('Welcome to\nExpo 2030 Riyadh',
                       textAlign: TextAlign.center,
