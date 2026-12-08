@@ -8,63 +8,21 @@ class ExpoLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final titleColor = light ? Colors.white : AppColors.dark;
-    final accentColor = light ? AppColors.mint : AppColors.green;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Container(
-          width: 46,
-          height: 46,
-          decoration: BoxDecoration(
-            color: light ? Colors.white.withValues(alpha: 0.10) : AppColors.mint,
-            borderRadius: BorderRadius.circular(15),
-            border: Border.all(
-              color: light
-                  ? Colors.white.withValues(alpha: 0.18)
-                  : AppColors.green.withValues(alpha: 0.12),
-            ),
-          ),
-          padding: const EdgeInsets.all(5),
-          child: SvgPicture.asset(
-            'assets/images/expo-mark-green.svg',
-            fit: BoxFit.contain,
-          ),
+    return Container(
+      height: 58,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: light ? Colors.white : Colors.transparent,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Image.network(
+        'https://ised-isde.canada.ca/cipo/trademark-search/media/2445035.png',
+        fit: BoxFit.contain,
+        errorBuilder: (_, __, ___) => const Text(
+          'EXPO 2030 RIYADH',
+          style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.green),
         ),
-        const SizedBox(width: 10),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('EXPO 2030',
-                style: TextStyle(
-                  color: titleColor,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 16,
-                  letterSpacing: 1.1,
-                  height: 1.05,
-                )),
-            const SizedBox(height: 3),
-            Text('RIYADH',
-                style: TextStyle(
-                  color: accentColor,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 10,
-                  letterSpacing: 2.8,
-                  height: 1.1,
-                )),
-            const SizedBox(height: 3),
-            Text('FORESIGHT FOR TOMORROW',
-                style: TextStyle(
-                  color: light ? Colors.white70 : AppColors.muted,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 7,
-                  letterSpacing: 0.7,
-                )),
-          ],
-        ),
-      ],
+      ),
     );
   }
 }
@@ -257,11 +215,17 @@ class EventArt extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             if (imageAsset != null && imageAsset!.isNotEmpty)
-              Image.asset(
-                imageAsset!,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => _fallback(),
-              )
+              imageAsset!.startsWith('http')
+                  ? Image.network(
+                      imageAsset!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => _fallback(),
+                    )
+                  : Image.asset(
+                      imageAsset!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => _fallback(),
+                    )
             else
               _fallback(),
             if (child != null) Positioned.fill(child: child!),
