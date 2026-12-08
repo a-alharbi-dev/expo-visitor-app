@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "datasetName": "Expo 2030 Riyadh - Sprint 1 Dataset",
+    "version": "1.0",
+    "language": "en",
+    "eventName": "Expo 2030 Riyadh",
+    "eventDates": {"start": "2030-10-01", "end": "2031-03-31"},
+    "status": "synthetic_demo_data",
+    "notice": "The categories follow the Expo 2030 Riyadh theme structure. Event names, descriptions, dates, times, venues, and images in this dataset are illustrative demo content, not official event listings."
+  },
+  "interestCategories": [
+    {"id":"technology","name":"Technology","description":"Artificial intelligence, robotics, digital innovation and future technologies","icon":"cpu"},
+    {"id":"planet","name":"Planet","description":"Sustainability, climate, renewable energy, water and nature","icon":"leaf"},
+    {"id":"humanity","name":"Humanity","description":"Health, education, accessibility and quality of life","icon":"users"},
+    {"id":"culture","name":"Culture","description":"Heritage, arts, architecture, food and traditions","icon":"landmark"},
+    {"id":"collaboration","name":"Collaboration","description":"International cooperation, partnerships and shared solutions","icon":"handshake"}
+  ],
+  "events": [
+    {"id":"evt_001","title":"AI for Everyday Life","shortDescription":"Discover how artificial intelligence can improve everyday experiences.","description":"Explore practical applications of artificial intelligence in healthcare, education, transportation and daily life through interactive demonstrations.","categoryId":"technology","date":"2030-10-01","startTime":"11:00","endTime":"11:30","durationMinutes":30,"venueName":"Future Technologies Pavilion","zone":"Transformational Technology","imageUrl":"","tags":["AI","innovation","interactive"],"isFeatured":true},
+    {"id":"evt_002","title":"Robotics Interactive Show","shortDescription":"See robots in action and explore the future of automation.","description":"An interactive demonstration introducing visitors to robotics, automation and the ways intelligent machines may support people in the future.","categoryId":"technology","date":"2030-10-01","startTime":"14:00","endTime":"14:40","durationMinutes":40,"venueName":"Future Technologies Pavilion","zone":"Transformational Technology","imageUrl":"","tags":["robotics","technology","family"],"isFeatured":true},
+    {"id":"evt_003","title":"The Future of Clean Energy","shortDescription":"Learn about renewable energy and a more sustainable future.","description":"Discover solar power, renewable energy innovations and ideas that can help communities move towards a cleaner energy future.","categoryId":"planet","date":"2030-10-01","startTime":"12:00","endTime":"12:35","durationMinutes":35,"venueName":"Sustainable Planet Pavilion","zone":"Sustainable Solutions","imageUrl":"","tags":["clean energy","solar","sustainability"],"isFeatured":true},
+    {"id":"evt_004","title":"Water in Tomorrow's Cities","shortDescription":"Explore smart solutions for water conservation.","description":"A presentation about water reuse, conservation and innovative water management approaches for growing cities.","categoryId":"planet","date":"2030-10-02","startTime":"16:00","endTime":"16:30","durationMinutes":30,"venueName":"Sustainable Planet Pavilion","zone":"Sustainable Solutions","imageUrl":"","tags":["water","smart cities","environment"],"isFeatured":false},
+    {"id":"evt_005","title":"Designing Healthier Communities","shortDescription":"Discover ideas for healthier and more inclusive communities.","description":"Explore how health, wellbeing, education and inclusive design can improve quality of life for people around the world.","categoryId":"humanity","date":"2030-10-01","startTime":"13:00","endTime":"13:45","durationMinutes":45,"venueName":"Humanity and Wellbeing Pavilion","zone":"Prosperous People","imageUrl":"","tags":["health","wellbeing","community"],"isFeatured":true},
+    {"id":"evt_006","title":"Inclusive Design Workshop","shortDescription":"Learn how design can make spaces and services accessible to everyone.","description":"A hands-on workshop introducing inclusive design principles and practical ways to create accessible products and public spaces.","categoryId":"humanity","date":"2030-10-02","startTime":"10:30","endTime":"11:15","durationMinutes":45,"venueName":"Humanity and Wellbeing Pavilion","zone":"Prosperous People","imageUrl":"","tags":["accessibility","workshop","design"],"isFeatured":false},
+    {"id":"evt_007","title":"Saudi Heritage: Stories and Crafts","shortDescription":"Experience Saudi heritage through stories, arts and traditional crafts.","description":"A cultural showcase celebrating Saudi heritage, traditional crafts, stories and the connection between the past and the future.","categoryId":"culture","date":"2030-10-01","startTime":"15:00","endTime":"15:45","durationMinutes":45,"venueName":"Saudi Arabia Pavilion","zone":"KSA / Royal","imageUrl":"","tags":["Saudi Arabia","heritage","crafts"],"isFeatured":true},
+    {"id":"evt_008","title":"World Cultures Performance","shortDescription":"Celebrate cultural diversity through an evening performance.","description":"An illustrative cultural performance bringing together music, artistic expression and stories inspired by cultures from around the world.","categoryId":"culture","date":"2030-10-01","startTime":"18:00","endTime":"18:30","durationMinutes":30,"venueName":"Global Cultures Pavilion","zone":"Global Collaboration","imageUrl":"","tags":["music","culture","performance"],"isFeatured":true},
+    {"id":"evt_009","title":"Building the Future Together","shortDescription":"Explore how countries can work together to shape tomorrow.","description":"A panel-style session about international cooperation, partnerships and shared approaches to global challenges.","categoryId":"collaboration","date":"2030-10-02","startTime":"12:00","endTime":"12:50","durationMinutes":50,"venueName":"Global Cultures Pavilion","zone":"Global Collaboration","imageUrl":"","tags":["cooperation","partnerships","future"],"isFeatured":false},
+    {"id":"evt_010","title":"Smart Cities Innovation Talk","shortDescription":"Discover technologies shaping the cities of tomorrow.","description":"An introductory talk about connected services, smart infrastructure and technology-enabled urban experiences.","categoryId":"technology","date":"2030-10-02","startTime":"17:00","endTime":"17:40","durationMinutes":40,"venueName":"Future Technologies Pavilion","zone":"Transformational Technology","imageUrl":"","tags":["smart cities","IoT","innovation"],"isFeatured":false}
+  ],
+  "sampleUserProfile": {
+    "fullName":"Sara Ahmed",
+    "email":"sara.demo@example.com",
+    "interestIds":["technology","culture","planet"],
+    "createdAt":"2030-09-01T10:00:00Z"
+  }
+}
