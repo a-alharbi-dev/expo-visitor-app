@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5c59c"/><stop offset="1" stop-color="#6c9f91"/></linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5e5c8" stop-opacity=".72"/><stop offset="1" stop-color="#f5e5c8" stop-opacity="0"/></linearGradient>
+<linearGradient id="ground" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#123e32"/><stop offset=".5" stop-color="#28634b"/><stop offset="1" stop-color="#102f2c"/></linearGradient>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#d5fff0" stroke-opacity=".16" stroke-width="1"/></pattern>
+</defs><rect width="900" height="560" fill="url(#sky)"/><circle cx="730" cy="90" r="180" fill="url(#glow)"/><path d="M0 370 Q180 290 360 360T900 330V560H0Z" fill="url(#ground)"/><path d="M0 420 Q190 350 390 405T900 380V560H0Z" fill="#0c3029" opacity=".58"/><rect width="900" height="560" fill="url(#grid)" opacity=".28"> </rect>
+<rect x="170" y="110" width="560" height="250" rx="24" fill="#f8f1df" stroke="#b8ddca" stroke-width="8"/>
+<rect x="215" y="150" width="470" height="160" rx="12" fill="#244d4b"/>
+<path d="M255 185h210M255 220h150M255 255h260" stroke="#b7e5d0" stroke-width="9" stroke-linecap="round"/>
+<circle cx="560" cy="215" r="45" fill="#64b99a"/><path d="M540 215h40M560 195v40" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+<circle cx="315" cy="405" r="28" fill="none" stroke="#f3f1e7" stroke-width="10"/><circle cx="410" cy="405" r="28" fill="none" stroke="#f3f1e7" stroke-width="10"/>
+<path d="M315 375v-45h80l35 40M315 355h85" stroke="#f3f1e7" stroke-width="10" fill="none" stroke-linecap="round"/>
+<circle cx="590" cy="380" r="28" fill="#c98763"/><path d="M560 370q30-40 60 0v-15q-30-35-60 0" fill="#44322c"/><path d="M565 410l-15 85h85l-15-85z" fill="#e4a95f"/>
+<circle cx="700" cy="390" r="25" fill="#8f5e43"/><path d="M675 380q25-38 50 0v-10q-25-32-50 0" fill="#2c2824"/><path d="M680 418l-15 77h75l-15-77z" fill="#7bb8c8"/></svg>
