@@ -12,7 +12,7 @@ class WelcomeScreen extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Image.network(
-            'https://www.expo2030riyadh.sa/_next/image?q=75&url=https%3A%2F%2Frex-p-001.sitecorecontenthub.cloud%2Fapi%2Fpublic%2Fcontent%2Fa69429c6b976432cb89f249adbf8e04%3Fv%3D59bd1ef2&w=3840',
+            'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/a69429c6b976432cb89f249adbf8e04?v=59bd1ef2',
             fit: BoxFit.cover,
             errorBuilder: (_, __, ___) => Container(color: const Color(0xFF064E3B)),
           ),
@@ -38,7 +38,7 @@ class WelcomeScreen extends StatelessWidget {
                 children: [
                   const SizedBox(height: 28),
                   Image.network(
-                    'https://ised-isde.canada.ca/cipo/trademark-search/media/2445035.png',
+                    'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/f35514fed1654a82997e5b1e68faebf2?v=2d21e56f',
                     width: 190,
                     height: 90,
                     fit: BoxFit.contain,
