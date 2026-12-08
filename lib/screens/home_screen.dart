@@ -10,7 +10,7 @@ import 'profile_screen.dart';
 
 String initialsOf(User? u) {
   final n = (u?.displayName ?? u?.email ?? 'V').trim();
-  final parts = n.split(RegExp(r'\\s+'));
+  final parts = n.split(RegExp(r'\s+'));
   if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
   return n.substring(0, n.length >= 2 ? 2 : 1).toUpperCase();
 }
@@ -99,7 +99,7 @@ class HomeScreen extends StatelessWidget {
                         child: Center(child: CircularProgressIndicator()),
                       )
                     else if (heroEvent != null)
-                      _hero(context, heroEvent, onOpenEvents),
+                      _hero(context, heroEvent),
                     const SizedBox(height: 22),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -205,7 +205,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _hero(BuildContext context, ExpoEvent event, VoidCallback onTap) =>
+  Widget _hero(BuildContext context, ExpoEvent event) =>
       GestureDetector(
         onTap: () => Navigator.push(context,
             MaterialPageRoute(builder: (_) => EventDetailsScreen(event: event))),
