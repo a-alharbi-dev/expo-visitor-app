@@ -257,10 +257,10 @@ class EventArt extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             if (imageAsset != null && imageAsset!.isNotEmpty)
-              SvgPicture.asset(
+              Image.asset(
                 imageAsset!,
                 fit: BoxFit.cover,
-                placeholderBuilder: (_) => _fallback(),
+                errorBuilder: (_, __, ___) => _fallback(),
               )
             else
               _fallback(),
