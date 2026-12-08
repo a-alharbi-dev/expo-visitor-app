@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8d8c0"/><stop offset="1" stop-color="#438a75"/></linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4f7d5" stop-opacity=".72"/><stop offset="1" stop-color="#e4f7d5" stop-opacity="0"/></linearGradient>
+<linearGradient id="ground" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#123e32"/><stop offset=".5" stop-color="#28634b"/><stop offset="1" stop-color="#102f2c"/></linearGradient>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#d5fff0" stroke-opacity=".16" stroke-width="1"/></pattern>
+</defs><rect width="900" height="560" fill="url(#sky)"/><circle cx="730" cy="90" r="180" fill="url(#glow)"/><path d="M0 370 Q180 290 360 360T900 330V560H0Z" fill="url(#ground)"/><path d="M0 420 Q190 350 390 405T900 380V560H0Z" fill="#0c3029" opacity=".58"/><rect width="900" height="560" fill="url(#grid)" opacity=".28"> </rect>
+<path d="M0 350q120-130 260-15t260-5t380 20v210H0z" fill="#3b946c"/>
+<path d="M90 350v-110h140v110M675 350V200h130v150" fill="#f5f1df" stroke="#9fd3bd" stroke-width="8"/>
+<path d="M125 275h70M710 245h60M710 285h60" stroke="#65a98b" stroke-width="9"/>
+<circle cx="420" cy="230" r="38" fill="#d99b70"/><path d="M385 218q35-60 70 0v-15q-35-45-70 0" fill="#273d37"/><path d="M390 270l-25 120h110l-25-120z" fill="#f0f7e9"/>
+<circle cx="320" cy="280" r="28" fill="#b97855"/><path d="M290 274q30-46 60 0v-10q-30-38-60 0" fill="#392c29"/><path d="M295 310l-20 92h90l-20-92z" fill="#f1c66d"/>
+<circle cx="520" cy="285" r="28" fill="#8c593d"/><path d="M490 280q30-42 60 0v-12q-30-35-60 0" fill="#2b2928"/><path d="M495 315l-20 88h90l-20-88z" fill="#77b5d6"/>
+<path d="M60 390q20-95 40 0M70 365q-55-25-45-55q55 0 55 55M90 365q55-25 45-55q-55 0-55 55" fill="#a9d88b"/>
+<path d="M800 400q20-100 40 0M810 370q-50-30-45-55q55 0 55 55" fill="#a9d88b"/></svg>
