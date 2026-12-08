@@ -19,6 +19,7 @@ class EventDetailsScreen extends StatelessWidget {
               children: [
                 EventArt(
                   height: 260,
+                  imageAsset: e.imageAsset,
                   child: SafeArea(
                     child: Stack(
                       children: [
