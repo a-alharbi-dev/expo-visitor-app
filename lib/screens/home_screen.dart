@@ -45,17 +45,37 @@ class HomeScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const SizedBox(width: 30),
-                    const Text('Expo 2030 Riyadh',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700)),
                     IconButton(
                       onPressed: () => showMessage(
                           context, 'Notifications will be available soon'),
                       icon: const Icon(Icons.notifications_none,
                           color: Colors.white),
+                    ),
+                    const Text('Expo 2030 Riyadh',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700)),
+                    InkWell(
+                      onTap: () => Navigator.push(context,
+                          MaterialPageRoute(builder: (_) => const ProfileScreen())),
+                      borderRadius: BorderRadius.circular(24),
+                      child: CircleAvatar(
+                        radius: 19,
+                        backgroundColor: Colors.white,
+                        child: CircleAvatar(
+                          radius: 17,
+                          backgroundColor: const Color(0xFFDCEFE4),
+                          child: Text(
+                            initialsOf(user),
+                            style: const TextStyle(
+                              color: Color(0xFF087A4D),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -99,8 +119,6 @@ class HomeScreen extends StatelessWidget {
                       )
                     else if (heroEvent != null)
                       _hero(context, heroEvent),
-                    const SizedBox(height: 22),
-                    _expoGallery(),
                     const SizedBox(height: 22),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -223,24 +241,46 @@ class HomeScreen extends StatelessWidget {
 
   Widget _categories() {
     const items = [
-      ('Technology', Icons.memory_rounded, Color(0xFFD8F0E6), Color(0xFF087A4D)),
-      ('Planet', Icons.eco_rounded, Color(0xFFDDF2DD), Color(0xFF27945C)),
-      ('Humanity', Icons.groups_rounded, Color(0xFFDCEEF7), Color(0xFF1684B6)),
-      ('Culture', Icons.account_balance_rounded, Color(0xFFF8E6D1), Color(0xFFCB7B20)),
-      ('Collaboration', Icons.handshake_rounded, Color(0xFFDCEFE4), Color(0xFF16744F)),
+      ('Technology', 'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/0c8eb7e97845466db08cbd5cc167275f?v=58209e9d'),
+      ('Planet', 'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/86f0ad7c5ee549b7bbe78a50dc4745cb?v=4570f1f6'),
+      ('Humanity', 'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/6d0f6877934a49779e85e8432588c702?v=a7d077cc'),
+      ('Culture', 'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/7e8a41468d5040d9a389bd7e2840fa52?v=f69cec8b'),
+      ('Collaboration', 'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/a69429c6b976432cb89f249adbf8e04?v=59bd1ef2'),
     ];
     return Row(
       children: [
-        for (var i = 0; i < items.length; i++)
+        for (final item in items)
           Expanded(
             child: Column(
               children: [
-                CircleAvatar(
-                    radius: 21,
-                    backgroundColor: items[i].$3,
-                    child: Icon(items[i].$2, color: items[i].$4, size: 21)),
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: .08),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: ClipOval(
+                    child: Image.network(
+                      item.$2,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => const ColoredBox(
+                        color: Color(0xFFDCEFE4),
+                        child: Icon(Icons.image_not_supported_outlined,
+                            color: AppColors.green, size: 19),
+                      ),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 5),
-                Text(items[i].$1,
+                Text(item.$1,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
