@@ -26,16 +26,10 @@ class ExpoLogo extends StatelessWidget {
                   : AppColors.green.withValues(alpha: 0.12),
             ),
           ),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Icon(Icons.eco_rounded, size: 31, color: accentColor),
-              Positioned(
-                top: 7,
-                right: 8,
-                child: Icon(Icons.auto_awesome, size: 10, color: accentColor),
-              ),
-            ],
+          padding: const EdgeInsets.all(5),
+          child: SvgPicture.asset(
+            'assets/images/expo-mark-green.svg',
+            fit: BoxFit.contain,
           ),
         ),
         const SizedBox(width: 10),
