@@ -12,7 +12,7 @@ class WelcomeScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          SvgPicture.asset('assets/images/welcome-expo-scene.svg',
+          Image.asset('assets/images/welcome-expo-night.jpg',
               fit: BoxFit.cover),
           Container(
             decoration: BoxDecoration(
