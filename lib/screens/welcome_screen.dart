@@ -48,7 +48,6 @@ class WelcomeScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const SizedBox.shrink(),
                   const Spacer(),
                   const Text('Welcome to\nExpo 2030 Riyadh',
                       textAlign: TextAlign.center,
