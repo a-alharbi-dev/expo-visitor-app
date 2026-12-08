@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../theme.dart';
 
 class ExpoLogo extends StatelessWidget {
@@ -169,7 +168,7 @@ class _ExpoTextFieldState extends State<ExpoTextField> {
   }
 }
 
-/// Displays a bundled event illustration, with a green fallback if no asset is set.
+/// Displays an event photo from the web or a bundled image, with a fallback.
 class EventArt extends StatelessWidget {
   final double? height;
   final double? width;
