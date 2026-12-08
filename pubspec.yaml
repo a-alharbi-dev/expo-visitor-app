@@ -58,6 +58,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/data/expo_2030_riyadh_sprint1_dataset.json
+    - assets/images/expo-mark-green.svg
     - assets/images/events/
 
   # The following line ensures that the Material Icons font is
