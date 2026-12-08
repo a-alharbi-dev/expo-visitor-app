@@ -27,4 +27,7 @@ flutter:
     - assets/images/expo-mark-green.svg
     - assets/images/welcome-expo-scene.svg
     - assets/images/events/
+    - assets/images/welcome-expo-night.jpg
+    - assets/images/expo-solar-canopy.jpg
+    - assets/images/expo-humanoid-robots.jpg
   uses-material-design: true
