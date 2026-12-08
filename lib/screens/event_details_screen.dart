@@ -67,6 +67,19 @@ class EventDetailsScreen extends StatelessWidget {
                       Text(e.description,
                           style: const TextStyle(
                               color: AppColors.muted, height: 1.45)),
+                      if (e.zone.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            const Icon(Icons.place_outlined, size: 16, color: AppColors.green),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(e.zone,
+                                  style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+                            ),
+                          ],
+                        ),
+                      ],
                       const SizedBox(height: 18),
                       Container(
                         padding: const EdgeInsets.symmetric(vertical: 14),
@@ -79,7 +92,7 @@ class EventDetailsScreen extends StatelessWidget {
                             Expanded(
                                 child: _info(Icons.calendar_today_outlined,
                                     'DATE & TIME',
-                                    '${e.day} ${e.monthTitle} · ${e.startTime}')),
+                                    '${e.day} ${e.monthTitle} · ${e.startTime}${e.endTime.isEmpty ? '' : ' - ${e.endTime}'}')),
                             Container(
                                 width: 1, height: 36, color: AppColors.line),
                             const SizedBox(width: 14),
