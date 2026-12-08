@@ -15,7 +15,7 @@ class ExpoLogo extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       child: Image.network(
-        'https://ised-isde.canada.ca/cipo/trademark-search/media/2445035.png',
+        'https://rex-p-001.sitecorecontenthub.cloud/api/public/content/f35514fed1654a82997e5b1e68faebf2?v=2d21e56f',
         fit: BoxFit.contain,
         errorBuilder: (_, __, ___) => const Text(
           'EXPO 2030 RIYADH',
