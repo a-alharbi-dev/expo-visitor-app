@@ -203,6 +203,7 @@ class _EventsScreenState extends State<EventsScreen> {
         child: EventArt(
           height: 200,
           radius: 24,
+          imageAsset: e.imageAsset,
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Stack(
@@ -275,6 +276,8 @@ class _EventsScreenState extends State<EventsScreen> {
               border: Border(bottom: BorderSide(color: AppColors.line))),
           child: Row(
             children: [
+              EventArt(width: 58, height: 58, radius: 11, imageAsset: e.imageAsset),
+              const SizedBox(width: 10),
               SizedBox(
                 width: 38,
                 child: Column(

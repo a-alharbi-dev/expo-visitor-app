@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../theme.dart';
 
 class ExpoLogo extends StatelessWidget {
@@ -7,24 +8,62 @@ class ExpoLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = light ? AppColors.mint : AppColors.dark;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final titleColor = light ? Colors.white : AppColors.dark;
+    final accentColor = light ? AppColors.mint : AppColors.green;
+    return Row(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Icon(Icons.diamond_outlined, color: AppColors.green, size: 26),
-        Text('EXPO',
-            style: TextStyle(
-                color: c, fontWeight: FontWeight.w800, fontSize: 11, height: 1)),
-        Text('2030',
-            style: TextStyle(
-                color: c, fontWeight: FontWeight.w800, fontSize: 11, height: 1)),
-        Text('RIYADH',
-            style: TextStyle(
-                color: AppColors.green,
-                fontWeight: FontWeight.w800,
-                fontSize: 8,
-                height: 1.2)),
+        Container(
+          width: 46,
+          height: 46,
+          decoration: BoxDecoration(
+            color: light ? Colors.white.withValues(alpha: 0.10) : AppColors.mint,
+            borderRadius: BorderRadius.circular(15),
+            border: Border.all(
+              color: light
+                  ? Colors.white.withValues(alpha: 0.18)
+                  : AppColors.green.withValues(alpha: 0.12),
+            ),
+          ),
+          padding: const EdgeInsets.all(5),
+          child: SvgPicture.asset(
+            'assets/images/expo-mark-green.svg',
+            fit: BoxFit.contain,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('EXPO 2030',
+                style: TextStyle(
+                  color: titleColor,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 16,
+                  letterSpacing: 1.1,
+                  height: 1.05,
+                )),
+            const SizedBox(height: 3),
+            Text('RIYADH',
+                style: TextStyle(
+                  color: accentColor,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 10,
+                  letterSpacing: 2.8,
+                  height: 1.1,
+                )),
+            const SizedBox(height: 3),
+            Text('FORESIGHT FOR TOMORROW',
+                style: TextStyle(
+                  color: light ? Colors.white70 : AppColors.muted,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 7,
+                  letterSpacing: 0.7,
+                )),
+          ],
+        ),
       ],
     );
   }
@@ -172,43 +211,62 @@ class _ExpoTextFieldState extends State<ExpoTextField> {
   }
 }
 
-/// Image placeholder (no photo assets needed): a green gradient with a motif.
+/// Displays a bundled event illustration, with a green fallback if no asset is set.
 class EventArt extends StatelessWidget {
   final double? height;
   final double? width;
   final double radius;
   final Widget? child;
+  final String? imageAsset;
+
   const EventArt({
     super.key,
     this.height,
     this.width,
     this.radius = 0,
     this.child,
+    this.imageAsset,
   });
+
+  Widget _fallback() => Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFFE8B96A),
+              Color(0xFF3E8F5A),
+              Color(0xFF064E2B),
+            ],
+          ),
+        ),
+        child: Center(
+          child: Icon(Icons.eco_rounded,
+              size: 72, color: Colors.white.withValues(alpha: 0.18)),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      width: width,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(radius),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFE8B96A), Color(0xFF3E8F5A), Color(0xFF064E2B)],
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: SizedBox(
+        height: height,
+        width: width,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (imageAsset != null && imageAsset!.isNotEmpty)
+              SvgPicture.asset(
+                imageAsset!,
+                fit: BoxFit.cover,
+                placeholderBuilder: (_) => _fallback(),
+              )
+            else
+              _fallback(),
+            if (child != null) Positioned.fill(child: child!),
+          ],
         ),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            right: -20,
-            top: -20,
-            child: Icon(Icons.change_history,
-                size: 150, color: Colors.white.withValues(alpha: 0.12)),
-          ),
-          if (child != null) Positioned.fill(child: child!),
-        ],
       ),
     );
   }

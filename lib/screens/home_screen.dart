@@ -211,6 +211,7 @@ class HomeScreen extends StatelessWidget {
                 width: 78,
                 height: 78,
                 radius: 14,
+                imageAsset: e.imageAsset,
                 child: Padding(
                   padding: const EdgeInsets.all(6),
                   child: Align(
@@ -265,35 +266,49 @@ class HomeScreen extends StatelessWidget {
   Widget _forYouCard(BuildContext context, ExpoEvent e) => GestureDetector(
         onTap: () => Navigator.push(context,
             MaterialPageRoute(builder: (_) => EventDetailsScreen(event: e))),
-        child: Container(
-          width: double.infinity,
-          margin: const EdgeInsets.only(bottom: 10),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: AppColors.dark,
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(e.type.toUpperCase(),
-                  style: const TextStyle(
-                      fontSize: 9,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1,
-                      color: AppColors.mint)),
-              const SizedBox(height: 6),
-              Text(e.name,
-                  style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white)),
-              const SizedBox(height: 4),
-              Text('${e.day} ${e.monthTitle} · ${e.startTime} · ${e.location}',
-                  style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.white.withValues(alpha: 0.8))),
-            ],
+        child: EventArt(
+          height: 148,
+          radius: 18,
+          imageAsset: e.imageAsset,
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.bottomLeft,
+                end: Alignment.topRight,
+                colors: [
+                  AppColors.dark.withValues(alpha: 0.88),
+                  AppColors.dark.withValues(alpha: 0.08),
+                ],
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(e.category.toUpperCase(),
+                    style: const TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1,
+                        color: AppColors.mint)),
+                const SizedBox(height: 6),
+                Text(e.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white)),
+                const SizedBox(height: 4),
+                Text('${e.day} ${e.monthTitle} · ${e.timeRange} · ${e.location}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                        fontSize: 11,
+                        color: Colors.white.withValues(alpha: 0.9))),
+              ],
+            ),
           ),
         ),
       );
