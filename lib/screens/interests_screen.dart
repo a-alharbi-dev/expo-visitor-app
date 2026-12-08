@@ -14,8 +14,11 @@ class InterestsScreen extends StatefulWidget {
 
 class _InterestsScreenState extends State<InterestsScreen> {
   static const _all = [
-    'Technology', 'Art', 'Food', 'Heritage', 'Sustainability',
-    'Music', 'Family', 'Sports', 'Innovation',
+    {'id': 'technology', 'name': 'Technology'},
+    {'id': 'planet', 'name': 'Planet'},
+    {'id': 'humanity', 'name': 'Humanity'},
+    {'id': 'culture', 'name': 'Culture'},
+    {'id': 'collaboration', 'name': 'Collaboration'},
   ];
   final Set<String> _selected = {};
   final _fs = FirestoreService();
@@ -82,7 +85,7 @@ class _InterestsScreenState extends State<InterestsScreen> {
                 spacing: 10,
                 runSpacing: 10,
                 children: [
-                  for (var i = 0; i < _all.length; i++) _chip(i, _all[i]),
+                  for (var i = 0; i < _all.length; i++) _chip(i, _all[i]['id']!, _all[i]['name']!),
                 ],
               ),
               const SizedBox(height: 30),
@@ -103,11 +106,11 @@ class _InterestsScreenState extends State<InterestsScreen> {
     );
   }
 
-  Widget _chip(int i, String label) {
-    final on = _selected.contains(label);
+  Widget _chip(int i, String id, String label) {
+    final on = _selected.contains(id);
     return GestureDetector(
       onTap: () => setState(() {
-        on ? _selected.remove(label) : _selected.add(label);
+        on ? _selected.remove(id) : _selected.add(id);
       }),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
