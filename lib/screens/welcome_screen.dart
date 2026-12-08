@@ -38,7 +38,7 @@ class WelcomeScreen extends StatelessWidget {
                   SvgPicture.asset('assets/images/expo-mark-green.svg',
                       width: 104, height: 104),
                   const SizedBox(height: 8),
-                  const Text('EXPO 2030\\nRIYADH',
+                  const Text('EXPO 2030\nRIYADH',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Colors.white,
@@ -48,7 +48,7 @@ class WelcomeScreen extends StatelessWidget {
                         letterSpacing: .4,
                       )),
                   const Spacer(),
-                  const Text('Welcome to\\nExpo 2030 Riyadh',
+                  const Text('Welcome to\nExpo 2030 Riyadh',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Colors.white,
