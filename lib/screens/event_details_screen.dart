@@ -92,7 +92,7 @@ class EventDetailsScreen extends StatelessWidget {
                             Expanded(
                                 child: _info(Icons.calendar_today_outlined,
                                     'DATE & TIME',
-                                    '${e.day} ${e.monthTitle} · ${e.startTime}${e.endTime.isEmpty ? '' : ' - ${e.endTime}'}')),
+                                    '${e.day} ${e.monthTitle} · ${e.timeRange}')),
                             Container(
                                 width: 1, height: 36, color: AppColors.line),
                             const SizedBox(width: 14),
