@@ -1,14 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
 <defs>
-  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#76d3a7"/><stop offset="1" stop-color="#16885e"/></linearGradient>
-  <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0d6249"/><stop offset="1" stop-color="#36b58a"/></linearGradient>
+ <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bdc5b"/><stop offset="1" stop-color="#008b68"/></linearGradient>
+ <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55d2c7"/><stop offset="1" stop-color="#1684b5"/></linearGradient>
 </defs>
 <g transform="translate(120 120)">
-  <path d="M0-104 28-28 104 0 28 28 0 104 -28 28 -104 0 -28-28Z" fill="none" stroke="#0b6249" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M0-92 24-24 92 0 24 24 0 92 -24 24 -92 0 -24-24Z" fill="url(#g1)" opacity=".96"/>
-  <path d="M0-70 19-19 70 0 19 19 0 70 -19 19 -70 0 -19-19Z" fill="url(#g2)"/>
-  <path d="M0-48 14-14 48 0 14 14 0 48 -14 14 -48 0 -14-14Z" fill="#d5f4e3"/>
-  <path d="M0-26 8-8 26 0 8 8 0 26 -8 8 -26 0 -8-8Z" fill="#0b6249"/>
-  <path d="M-76-76l28 28M76-76L48-48M76 76L48 48M-76 76l28-28" stroke="#0b6249" stroke-width="8" stroke-linecap="round"/>
-</g>
-</svg>
+ <g fill="#58b84d"><path d="M0-12C-12-48-7-91 0-111C12-91 19-48 0-12Z"/><path d="M0-12C-12-48-7-91 0-111C12-91 19-48 0-12Z" transform="rotate(45)"/></g>
+ <path d="M0-12C-12-48-7-91 0-111C12-91 19-48 0-12Z" fill="#0b9b72" transform="rotate(90)"/>
+ <path d="M0-12C-12-48-7-91 0-111C12-91 19-48 0-12Z" fill="#20a7bd" transform="rotate(135)"/>
+ <path d="M0-12C-12-48-7-91 0-111C12-91 19-48 0-12Z" fill="#49b6d0" transform="rotate(180)"/>
+ <path d="M0-12C-12-48-7-91 0-111C12-91 19-48 0-12Z" fill="#e69a34" transform="rotate(225)"/>
+ <path d="M0-12C-12-48-7-91 0-111C12-91 19-48 0-12Z" fill="#e97835" transform="rotate(270)"/>
+ <path d="M0-12C-12-48-7-91 0-111C12-91 19-48 0-12Z" fill="#79c84c" transform="rotate(315)"/>
+ <circle r="13" fill="#087e5c"/>
+ <path d="M-5-4L5 4M5-4L-5 4" stroke="#d9f5d9" stroke-width="3" stroke-linecap="round"/>
+</g></svg>
