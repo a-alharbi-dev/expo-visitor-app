@@ -82,11 +82,12 @@ class HomeScreen extends StatelessWidget {
               else if (events.isEmpty)
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 20),
-                  child: Text('No events yet. Open the Event tab to load demo data.',
+                  child: Text('No events are available in the dataset.',
                       style: TextStyle(color: AppColors.muted)),
                 )
               else
-                for (final e in events.take(3)) _featuredRow(context, e),
+                for (final e in events.where((event) => event.isFeatured).take(3))
+                  _featuredRow(context, e),
               const SizedBox(height: 22),
               _sectionTitle('Made for you', 'Refresh', null),
               const SizedBox(height: 12),
@@ -99,7 +100,7 @@ class HomeScreen extends StatelessWidget {
                         .whereType<String>()
                         .toSet();
                     var picks =
-                        events.where((e) => cats.contains(e.category)).toList();
+                        events.where((e) => cats.contains(e.categoryId)).toList();
                     if (picks.isEmpty) picks = events;
                     return Column(
                       children: [
