@@ -22,12 +22,10 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
-  assets:
-    - assets/data/expo_2030_riyadh_sprint1_dataset.json
-    - assets/images/expo-mark-green.svg
-    - assets/images/welcome-expo-scene.svg
-    - assets/images/events/
-    - assets/images/welcome-expo-night.jpg
-    - assets/images/expo-solar-canopy.jpg
-    - assets/images/expo-humanoid-robots.jpg
   uses-material-design: true
+
+  assets:
+  - assets/data/expo_2030_riyadh_sprint1_dataset.json
+  - assets/images/welcome-expo.jpg
+  - assets/images/expo-logo.webp
+  - assets/images/expo-logo-white.png
